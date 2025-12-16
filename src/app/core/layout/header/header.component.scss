@@ -1,0 +1,59 @@
+@import 'abstracts/variables';
+@import 'abstracts/mixins';
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $sp-24 $sp-64;
+  background-color: $white;
+
+  &__logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: $text-dark;
+  }
+
+  &__nav {
+    display: flex;
+    gap: $sp-32;
+  }
+
+  &__link {
+    text-decoration: none;
+    color: $text-dark;
+    font-weight: 500;
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: $primary-color;
+    }
+  }
+
+  &__icons {
+    display: flex;
+    gap: $sp-24;
+  }
+
+  &__icon {
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: $text-dark;
+
+    &:hover {
+      color: $primary-color;
+      transform: scale(1.1);
+    }
+  }
+
+  /* 📱 MOBILE */
+  @include mobile {
+    flex-direction: column;
+    gap: $sp-16;
+
+    &__nav {
+      gap: $sp-16;
+    }
+  }
+}

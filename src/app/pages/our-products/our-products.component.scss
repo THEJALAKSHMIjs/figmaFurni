@@ -1,0 +1,98 @@
+@import 'abstracts/variables';
+@import 'abstracts/mixins';
+
+.products {
+  padding: $sp-64;
+  text-align: center;
+
+  &__title {
+    font-size: 32px;
+    margin-bottom: $sp-48;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: $sp-32;
+  }
+
+  &__image-wrapper {
+    position: relative;
+    overflow: hidden;
+  }
+
+  &__image {
+    width: 100%;
+    display: block;
+  }
+
+  &__badge {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: #e97171;
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 50%;
+
+    &--new {
+      background: #2ec1ac;
+    }
+  }
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(58, 58, 58, 0.72);
+    opacity: 0;
+    @include flex-center;
+    flex-direction: column;
+    gap: $sp-24;
+    transition: opacity 0.3s;
+  }
+
+  &__image-wrapper:hover &__overlay {
+    opacity: 1;
+  }
+
+  &__cart-btn {
+    background: #fff;
+    color: $primary-color;
+    border: none;
+    padding: $sp-16 $sp-32;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  &__actions {
+    display: flex;
+    gap: $sp-24;
+    color: #fff;
+  }
+
+  &__info {
+    text-align: left;
+    padding: $sp-16;
+
+    .old {
+      text-decoration: line-through;
+      color: #aaa;
+      margin-left: 8px;
+    }
+  }
+
+  &__show-more {
+    margin-top: $sp-48;
+    padding: $sp-16 $sp-48;
+    border: 2px solid $primary-color;
+    background: transparent;
+    color: $primary-color;
+    cursor: pointer;
+  }
+
+  @include mobile {
+    &__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}

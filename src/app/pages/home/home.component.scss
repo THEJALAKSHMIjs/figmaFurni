@@ -1,0 +1,51 @@
+@import 'abstracts/variables';
+@import 'abstracts/mixins';
+
+.hero {
+  height: 90vh;
+  background: url('/assets/images/background.png') no-repeat center/cover;
+  @include flex-center(flex-end);
+  padding: $sp-64;
+
+  &__content {
+    background: $secondary-bg;
+    padding: $sp-48;
+    max-width: 520px;
+    border-radius: 10px;
+  }
+
+  &__tag {
+    letter-spacing: 2px;
+    font-size: 14px;
+  }
+
+  &__title {
+    color: $primary-color;
+    font-size: 48px;
+    margin: $sp-16 0;
+  }
+
+  &__desc {
+    color: $text-muted;
+    margin-bottom: $sp-32;
+  }
+
+  &__btn {
+    background: $primary-color;
+    color: $white;
+    border: none;
+    padding: $sp-16 $sp-48;
+    cursor: pointer;
+    font-weight: 600;
+    @include button-hover;
+  }
+
+  @include mobile {
+    justify-content: center;
+    padding: $sp-24;
+
+    &__title {
+      font-size: 32px;
+    }
+  }
+}
